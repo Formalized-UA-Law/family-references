@@ -2305,6 +2305,171 @@
       "values": [
         5
       ]
+    },
+    {
+      "line": 2048,
+      "name": "lrRecordNamesGround",
+      "words": [
+        "заяви батька"
+      ],
+      "values": [
+        135
+      ]
+    },
+    {
+      "line": 1943,
+      "name": "lrGroundExcluded",
+      "words": [
+        "пункт 2 частини другої статті 125 виключено"
+      ],
+      "values": [
+        125,
+        2
+      ]
+    },
+    {
+      "line": 2261,
+      "name": "lrOwnChoiceAge",
+      "words": [
+        "шістнадцяти"
+      ],
+      "values": [
+        16
+      ]
+    },
+    {
+      "line": 2264,
+      "name": "lrPatronymicAge",
+      "words": [
+        "чотирнадцяти"
+      ],
+      "values": [
+        14
+      ]
+    },
+    {
+      "line": 2267,
+      "name": "lrUnderCuratorAge",
+      "words": [
+        "чотирнадцяти",
+        "прізвища та або власного імені та або по батькові"
+      ],
+      "values": [
+        14
+      ]
+    },
+    {
+      "line": 3874,
+      "name": "lrAdoptionInfoAge",
+      "words": [
+        "чотирнадцяти"
+      ],
+      "values": [
+        14
+      ]
+    },
+    {
+      "line": 3898,
+      "name": "lrAdoptionInfoConsent",
+      "words": [
+        "лише за згодою усиновлювача"
+      ],
+      "values": [
+        228
+      ]
+    },
+    {
+      "line": 4114,
+      "name": "lrClaimantsEndWith",
+      "words": [
+        "усиновлена дитина яка досягла чотирнадцяти років"
+      ],
+      "values": [
+        240
+      ]
+    },
+    {
+      "line": 4084,
+      "name": "lrAdultAdopteeClaim",
+      "words": [
+        "повнолітньої особи",
+        "або на вимогу одного з них"
+      ],
+      "values": [
+        238
+      ]
+    },
+    {
+      "line": 3532,
+      "name": "lrAdoptersListRefersTo",
+      "words": [
+        "п'ятій",
+        "шостій"
+      ],
+      "values": [
+        5,
+        6
+      ]
+    },
+    {
+      "line": 3538,
+      "name": "lrUnmarriedCouplePart",
+      "words": [
+        "4"
+      ],
+      "values": [
+        4
+      ]
+    },
+    {
+      "line": 2399,
+      "name": "lrAgreementNotarised",
+      "words": [
+        "підлягає нотаріальному посвідченню"
+      ],
+      "values": [
+        157
+      ]
+    },
+    {
+      "line": 1724,
+      "name": "lrAgreementWritten",
+      "words": [
+        "письмовим договором"
+      ],
+      "values": [
+        109
+      ]
+    },
+    {
+      "line": 2918,
+      "name": "lrIncomeReturned",
+      "words": [
+        "а також доходи від нього"
+      ],
+      "values": [
+        177
+      ]
+    },
+    {
+      "line": 2936,
+      "name": "lrIncomeSpent",
+      "words": [
+        "дохід одержаний від використання майна малолітньої дитини"
+      ],
+      "values": [
+        178
+      ]
+    },
+    {
+      "line": 2717,
+      "name": "lrRemovalDecidedBy",
+      "words": [
+        "орган опіки та піклування або прокурор"
+      ],
+      "values": [
+        170
+      ]
     }
   ],
   "guards": [
@@ -2331,7 +2496,7 @@
   "counts": {
     "reference": 102,
     "selfReference": 60,
-    "pin": 15
+    "pin": 31
   },
   "tallies": {
     "byKind": {

@@ -216,6 +216,38 @@ def concealedHealthPart : List Nat := [30]
 def permittedByCourt : List Nat := [4]
 /-- Line 533: 5. -/
 def adopterBarPart : List Nat := [5]
+/-- Line 2048: заяви батька. -/
+def lrRecordNamesGround : List Nat := [135]
+/-- Line 1943: пункт 2 частини другої статті 125 виключено. -/
+def lrGroundExcluded : List Nat := [125, 2]
+/-- Line 2261: шістнадцяти. -/
+def lrOwnChoiceAge : List Nat := [16]
+/-- Line 2264: чотирнадцяти. -/
+def lrPatronymicAge : List Nat := [14]
+/-- Line 2267: чотирнадцяти / прізвища та або власного імені та або по батькові. -/
+def lrUnderCuratorAge : List Nat := [14]
+/-- Line 3874: чотирнадцяти. -/
+def lrAdoptionInfoAge : List Nat := [14]
+/-- Line 3898: лише за згодою усиновлювача. -/
+def lrAdoptionInfoConsent : List Nat := [228]
+/-- Line 4114: усиновлена дитина яка досягла чотирнадцяти років. -/
+def lrClaimantsEndWith : List Nat := [240]
+/-- Line 4084: повнолітньої особи / або на вимогу одного з них. -/
+def lrAdultAdopteeClaim : List Nat := [238]
+/-- Line 3532: п'ятій / шостій. -/
+def lrAdoptersListRefersTo : List Nat := [5, 6]
+/-- Line 3538: 4. -/
+def lrUnmarriedCouplePart : List Nat := [4]
+/-- Line 2399: підлягає нотаріальному посвідченню. -/
+def lrAgreementNotarised : List Nat := [157]
+/-- Line 1724: письмовим договором. -/
+def lrAgreementWritten : List Nat := [109]
+/-- Line 2918: а також доходи від нього. -/
+def lrIncomeReturned : List Nat := [177]
+/-- Line 2936: дохід одержаний від використання майна малолітньої дитини. -/
+def lrIncomeSpent : List Nat := [178]
+/-- Line 2717: орган опіки та піклування або прокурор. -/
+def lrRemovalDecidedBy : List Nat := [170]
 
 theorem reference_count : references.length = 102 := rfl
 theorem self_reference_count : selfReferences.length = 60 := rfl
@@ -271,6 +303,23 @@ theorem health_ground_is_outside_the_list : concealedHealthPart.all (fun a => !i
 /-- Article 26 bars four kinds of marriage (parts 1, 2, 3, 5). Part four lets a court permit
 a fifth kind, which none of the four bars names. -/
 theorem permission_without_a_bar : permittedByCourt = [4] ∧ adopterBarPart = [5] := by
+  decide
+
+/-- A child under curatorship may change the surname from an age below the age of own choice. -/
+theorem curatorship_opens_the_surname_earlier :
+    (lrUnderCuratorAge.zip lrOwnChoiceAge).all (fun p => decide (p.1 < p.2)) = true ∧ lrPatronymicAge = lrUnderCuratorAge := by
+  decide
+
+/-- The list of adopters refers to parts five and six; the unmarried couple stands in part four. -/
+theorem part_four_is_not_referred_to :
+    lrUnmarriedCouplePart.all (fun p => !lrAdoptersListRefersTo.contains p) = true := by
+  decide
+
+/-- Wordings of the linear read of the whole Code. -/
+theorem linear_read_wordings :
+    lrRecordNamesGround = [135] ∧ lrGroundExcluded = [125, 2] ∧ lrAdoptionInfoAge = [14] ∧ lrAdoptionInfoConsent = [228] ∧
+      lrClaimantsEndWith = [240] ∧ lrAdultAdopteeClaim = [238] ∧ lrAgreementNotarised = [157] ∧ lrAgreementWritten = [109] ∧
+      lrIncomeReturned = [177] ∧ lrIncomeSpent = [178] ∧ lrRemovalDecidedBy = [170] := by
   decide
 
 end FamilyReferences.Generated

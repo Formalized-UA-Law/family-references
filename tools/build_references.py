@@ -66,6 +66,22 @@ PINS = [
     (602, "concealedHealthPart", r"^(5) приховування відомостей про стан здоров.?я одним з наречених .* може бути підставою для визнання шлюбу недійсним$", ("5",), (30,)),
     (530, "permittedByCourt", r"^(4) за рішенням суду може бути надане право на шлюб між рідною дитиною усиновлювача та усиновленою ним дитиною а також між дітьми які були усиновлені ним$", ("4",), (4,)),
     (533, "adopterBarPart", r"^(5) у шлюбі між собою не можуть бути усиновлювач та усиновлена ним дитина$", ("5",), (5,)),
+    (2048, "lrRecordNamesGround", r"коли немає спільної заяви батьків (заяви батька) або рішення суду", ("заяви батька",), (135,)),
+    (1943, "lrGroundExcluded", r"(пункт 2 частини другої статті 125 виключено)", ("пункт 2 частини другої статті 125 виключено",), (125, 2)),
+    (2261, "lrOwnChoiceAge", r"^1 дитина яка досягла (шістнадцяти) років має право на власний розсуд змінити", ("шістнадцяти",), (16,)),
+    (2264, "lrPatronymicAge", r"^2 дитина яка досягла (чотирнадцяти) років має право змінити своє по батькові за згодою батьків", ("чотирнадцяти",), (14,)),
+    (2267, "lrUnderCuratorAge", r"над дитиною яка досягла (чотирнадцяти) років встановлено піклування зміна (прізвища та або власного імені та або по батькові)", ("чотирнадцяти", "прізвища та або власного імені та або по батькові"), (14,)),
+    (3874, "lrAdoptionInfoAge", r"має право після досягнення нею (чотирнадцяти) років на одержання інформації щодо свого усиновлення", ("чотирнадцяти",), (14,)),
+    (3898, "lrAdoptionInfoConsent", r"^2 відомості про усиновлення видаються судом (лише за згодою усиновлювача)", ("лише за згодою усиновлювача",), (228,)),
+    (4114, "lrClaimantsEndWith", r"а також (усиновлена дитина яка досягла чотирнадцяти років)$", ("усиновлена дитина яка досягла чотирнадцяти років",), (240,)),
+    (4084, "lrAdultAdopteeClaim", r"^3 усиновлення (повнолітньої особи) може бути скасовано судом .* (або на вимогу одного з них)", ("повнолітньої особи", "або на вимогу одного з них"), (238,)),
+    (3532, "lrAdoptersListRefersTo", r"а також особи зазначені у частинах (п.?ятій) та (шостій) цієї статті$", ("п'ятій", "шостій"), (5, 6)),
+    (3538, "lrUnmarriedCouplePart", r"^(4) особи які не перебувають у шлюбі між собою", ("4",), (4,)),
+    (2399, "lrAgreementNotarised", r"договір укладається у письмовій формі та (підлягає нотаріальному посвідченню)$", ("підлягає нотаріальному посвідченню",), (157,)),
+    (1724, "lrAgreementWritten", r"разом із (письмовим договором) про те з ким із них будуть проживати діти", ("письмовим договором",), (109,)),
+    (2918, "lrIncomeReturned", r"повернути дитині майно яким вони управляли (а також доходи від нього)$", ("а також доходи від нього",), (177,)),
+    (2936, "lrIncomeSpent", r"^1 (дохід одержаний від використання майна малолітньої дитини) батьки мають право використовувати", ("дохід одержаний від використання майна малолітньої дитини",), (178,)),
+    (2717, "lrRemovalDecidedBy", r"(орган опіки та піклування або прокурор) мають право постановити рішення про негайне відібрання", ("орган опіки та піклування або прокурор",), (170,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
@@ -73,7 +89,7 @@ GUARDS = [
     ("marriageBars", r"^\d у шлюбі між собою не можуть (?:перебувати|бути) ", [521, 524, 527, 533]),
 ]
 
-EXPECTED_COUNTS = {'reference': 102, 'selfReference': 60, 'pin': 15}
+EXPECTED_COUNTS = {'reference': 102, 'selfReference': 60, 'pin': 31}
 EXPECTED_TALLIES = {'byKind': {'article': 70, 'bareArticle': 21, 'other': 2, 'part': 9},
  'notInForce': [[2069, 1270000]],
  'anchorMissing': [],
@@ -104,6 +120,23 @@ EXTRA_LEAN = [
     "/-- Article 26 bars four kinds of marriage (parts 1, 2, 3, 5). Part four lets a court permit",
     "a fifth kind, which none of the four bars names. -/",
     "theorem permission_without_a_bar : permittedByCourt = [4] ∧ adopterBarPart = [5] := by",
+    "  decide",
+    "",
+    "/-- A child under curatorship may change the surname from an age below the age of own choice. -/",
+    "theorem curatorship_opens_the_surname_earlier :",
+    "    (lrUnderCuratorAge.zip lrOwnChoiceAge).all (fun p => decide (p.1 < p.2)) = true ∧ lrPatronymicAge = lrUnderCuratorAge := by",
+    "  decide",
+    "",
+    "/-- The list of adopters refers to parts five and six; the unmarried couple stands in part four. -/",
+    "theorem part_four_is_not_referred_to :",
+    "    lrUnmarriedCouplePart.all (fun p => !lrAdoptersListRefersTo.contains p) = true := by",
+    "  decide",
+    "",
+    "/-- Wordings of the linear read of the whole Code. -/",
+    "theorem linear_read_wordings :",
+    "    lrRecordNamesGround = [135] ∧ lrGroundExcluded = [125, 2] ∧ lrAdoptionInfoAge = [14] ∧ lrAdoptionInfoConsent = [228] ∧",
+    "      lrClaimantsEndWith = [240] ∧ lrAdultAdopteeClaim = [238] ∧ lrAgreementNotarised = [157] ∧ lrAgreementWritten = [109] ∧",
+    "      lrIncomeReturned = [177] ∧ lrIncomeSpent = [178] ∧ lrRemovalDecidedBy = [170] := by",
     "  decide",
     "",
 ]
