@@ -62,13 +62,15 @@ PINS = [
     (2330, "childOwnSuitAge", r"^4 дитина має право звернутися за захистом своїх прав та інтересів безпосередньо до суду якщо вона досягла (\S+) років$", ("чотирнадцяти",), (14,)),
     (2594, "parentalRightsSuitAge", r"а також сама дитина яка досягла (\S+) років", ("чотирнадцяти",), (14,)),
     (4114, "adoptionSuitAge", r"а також усиновлена дитина яка досягла (\S+) років$", ("чотирнадцяти",), (14,)),
+    (710, "invalidityGrounds", r"^1 підставою недійсності шлюбу є порушення вимог встановлених статтями (\d+) (\d+) (\d+) цього кодексу$", ("22", "24", "26"), (22, 24, 26)),
+    (602, "concealedHealthPart", r"^(5) приховування відомостей про стан здоров.?я одним з наречених .* може бути підставою для визнання шлюбу недійсним$", ("5",), (30,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
     ("setsLimitationPeriod", r"(?:застосовується|встановлюється) позовна давність [ву] ", [1214, 1997, 2117, 2129]),
 ]
 
-EXPECTED_COUNTS = {'reference': 102, 'selfReference': 60, 'pin': 11}
+EXPECTED_COUNTS = {'reference': 102, 'selfReference': 60, 'pin': 13}
 EXPECTED_TALLIES = {'byKind': {'article': 70, 'bareArticle': 21, 'other': 2, 'part': 9},
  'notInForce': [[2069, 1270000]],
  'anchorMissing': [],
@@ -90,6 +92,11 @@ EXTRA_LEAN = [
     "theorem ages_between (age : Nat) (h1 : 14 ≤ age) (h2 : age < 18) :",
     "    childOwnSuitAge.all (· ≤ age) = true ∧ paternitySuitByChild.all (· ≤ age) = false := by",
     "  simp [childOwnSuitAge, paternitySuitByChild]; omega",
+    "",
+    "/-- Article 38 lists the articles whose breach makes a marriage invalid; article 30, which names",
+    "one more ground, is not among them. -/",
+    "theorem health_ground_is_outside_the_list : concealedHealthPart.all (fun a => !invalidityGrounds.contains a) = true := by",
+    "  decide",
     "",
 ]
 

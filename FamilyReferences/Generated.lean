@@ -208,6 +208,10 @@ def childOwnSuitAge : List Nat := [14]
 def parentalRightsSuitAge : List Nat := [14]
 /-- Line 4114: чотирнадцяти. -/
 def adoptionSuitAge : List Nat := [14]
+/-- Line 710: 22 / 24 / 26. -/
+def invalidityGrounds : List Nat := [22, 24, 26]
+/-- Line 602: 5. -/
+def concealedHealthPart : List Nat := [30]
 
 theorem reference_count : references.length = 102 := rfl
 theorem self_reference_count : selfReferences.length = 60 := rfl
@@ -254,5 +258,10 @@ as article 128 asks. Full age is put at 18 by the builder. -/
 theorem ages_between (age : Nat) (h1 : 14 ≤ age) (h2 : age < 18) :
     childOwnSuitAge.all (· ≤ age) = true ∧ paternitySuitByChild.all (· ≤ age) = false := by
   simp [childOwnSuitAge, paternitySuitByChild]; omega
+
+/-- Article 38 lists the articles whose breach makes a marriage invalid; article 30, which names
+one more ground, is not among them. -/
+theorem health_ground_is_outside_the_list : concealedHealthPart.all (fun a => !invalidityGrounds.contains a) = true := by
+  decide
 
 end FamilyReferences.Generated

@@ -2261,6 +2261,30 @@
       "values": [
         14
       ]
+    },
+    {
+      "line": 710,
+      "name": "invalidityGrounds",
+      "words": [
+        "22",
+        "24",
+        "26"
+      ],
+      "values": [
+        22,
+        24,
+        26
+      ]
+    },
+    {
+      "line": 602,
+      "name": "concealedHealthPart",
+      "words": [
+        "5"
+      ],
+      "values": [
+        30
+      ]
     }
   ],
   "guards": [
@@ -2278,7 +2302,7 @@
   "counts": {
     "reference": 102,
     "selfReference": 60,
-    "pin": 11
+    "pin": 13
   },
   "tallies": {
     "byKind": {
