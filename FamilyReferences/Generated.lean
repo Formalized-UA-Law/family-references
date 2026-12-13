@@ -212,6 +212,10 @@ def adoptionSuitAge : List Nat := [14]
 def invalidityGrounds : List Nat := [22, 24, 26]
 /-- Line 602: 5. -/
 def concealedHealthPart : List Nat := [30]
+/-- Line 530: 4. -/
+def permittedByCourt : List Nat := [4]
+/-- Line 533: 5. -/
+def adopterBarPart : List Nat := [5]
 
 theorem reference_count : references.length = 102 := rfl
 theorem self_reference_count : selfReferences.length = 60 := rfl
@@ -262,6 +266,11 @@ theorem ages_between (age : Nat) (h1 : 14 ≤ age) (h2 : age < 18) :
 /-- Article 38 lists the articles whose breach makes a marriage invalid; article 30, which names
 one more ground, is not among them. -/
 theorem health_ground_is_outside_the_list : concealedHealthPart.all (fun a => !invalidityGrounds.contains a) = true := by
+  decide
+
+/-- Article 26 bars four kinds of marriage (parts 1, 2, 3, 5). Part four lets a court permit
+a fifth kind, which none of the four bars names. -/
+theorem permission_without_a_bar : permittedByCourt = [4] ∧ adopterBarPart = [5] := by
   decide
 
 end FamilyReferences.Generated

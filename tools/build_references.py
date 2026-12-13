@@ -64,13 +64,16 @@ PINS = [
     (4114, "adoptionSuitAge", r"а також усиновлена дитина яка досягла (\S+) років$", ("чотирнадцяти",), (14,)),
     (710, "invalidityGrounds", r"^1 підставою недійсності шлюбу є порушення вимог встановлених статтями (\d+) (\d+) (\d+) цього кодексу$", ("22", "24", "26"), (22, 24, 26)),
     (602, "concealedHealthPart", r"^(5) приховування відомостей про стан здоров.?я одним з наречених .* може бути підставою для визнання шлюбу недійсним$", ("5",), (30,)),
+    (530, "permittedByCourt", r"^(4) за рішенням суду може бути надане право на шлюб між рідною дитиною усиновлювача та усиновленою ним дитиною а також між дітьми які були усиновлені ним$", ("4",), (4,)),
+    (533, "adopterBarPart", r"^(5) у шлюбі між собою не можуть бути усиновлювач та усиновлена ним дитина$", ("5",), (5,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
     ("setsLimitationPeriod", r"(?:застосовується|встановлюється) позовна давність [ву] ", [1214, 1997, 2117, 2129]),
+    ("marriageBars", r"^\d у шлюбі між собою не можуть (?:перебувати|бути) ", [521, 524, 527, 533]),
 ]
 
-EXPECTED_COUNTS = {'reference': 102, 'selfReference': 60, 'pin': 13}
+EXPECTED_COUNTS = {'reference': 102, 'selfReference': 60, 'pin': 15}
 EXPECTED_TALLIES = {'byKind': {'article': 70, 'bareArticle': 21, 'other': 2, 'part': 9},
  'notInForce': [[2069, 1270000]],
  'anchorMissing': [],
@@ -96,6 +99,11 @@ EXTRA_LEAN = [
     "/-- Article 38 lists the articles whose breach makes a marriage invalid; article 30, which names",
     "one more ground, is not among them. -/",
     "theorem health_ground_is_outside_the_list : concealedHealthPart.all (fun a => !invalidityGrounds.contains a) = true := by",
+    "  decide",
+    "",
+    "/-- Article 26 bars four kinds of marriage (parts 1, 2, 3, 5). Part four lets a court permit",
+    "a fifth kind, which none of the four bars names. -/",
+    "theorem permission_without_a_bar : permittedByCourt = [4] ∧ adopterBarPart = [5] := by",
     "  decide",
     "",
 ]

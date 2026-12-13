@@ -2285,6 +2285,26 @@
       "values": [
         30
       ]
+    },
+    {
+      "line": 530,
+      "name": "permittedByCourt",
+      "words": [
+        "4"
+      ],
+      "values": [
+        4
+      ]
+    },
+    {
+      "line": 533,
+      "name": "adopterBarPart",
+      "words": [
+        "5"
+      ],
+      "values": [
+        5
+      ]
     }
   ],
   "guards": [
@@ -2296,13 +2316,22 @@
         2117,
         2129
       ]
+    },
+    {
+      "name": "marriageBars",
+      "lines": [
+        521,
+        524,
+        527,
+        533
+      ]
     }
   ],
   "blocks": [],
   "counts": {
     "reference": 102,
     "selfReference": 60,
-    "pin": 13
+    "pin": 15
   },
   "tallies": {
     "byKind": {
