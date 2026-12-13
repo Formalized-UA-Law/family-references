@@ -1658,6 +1658,30 @@
   ],
   "selfReferences": [
     {
+      "line": 179,
+      "article": 40000,
+      "kind": "crossPart",
+      "part": 2,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 419,
+      "article": 190000,
+      "kind": "crossPart",
+      "part": 2,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 449,
+      "article": 200000,
+      "kind": "crossPart",
+      "part": 3,
+      "point": "",
+      "exists": true
+    },
+    {
       "line": 452,
       "article": 200000,
       "kind": "part",
@@ -1666,6 +1690,22 @@
       "exists": true
     },
     {
+      "line": 701,
+      "article": 370000,
+      "kind": "crossPart",
+      "part": 1,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 701,
+      "article": 370000,
+      "kind": "crossPart",
+      "part": 3,
+      "point": "",
+      "exists": true
+    },
+    {
       "line": 725,
       "article": 390000,
       "kind": "part",
@@ -1694,6 +1734,14 @@
       "article": 390000,
       "kind": "part",
       "part": 3,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 767,
+      "article": 410000,
+      "kind": "crossPart",
+      "part": 5,
       "point": "",
       "exists": true
     },
@@ -1746,10 +1794,90 @@
       "exists": true
     },
     {
+      "line": 1463,
+      "article": 880000,
+      "kind": "crossPart",
+      "part": 1,
+      "point": "",
+      "exists": true
+    },
+    {
       "line": 1835,
       "article": 1180000,
       "kind": "part",
       "part": 2,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 1988,
+      "article": 1280000,
+      "kind": "crossPart",
+      "part": 1,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 2006,
+      "article": 1300000,
+      "kind": "crossPart",
+      "part": 1,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 2009,
+      "article": 1300000,
+      "kind": "crossPart",
+      "part": 3,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 2015,
+      "article": 1310000,
+      "kind": "crossPart",
+      "part": 2,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 2024,
+      "article": 1320000,
+      "kind": "crossPart",
+      "part": 2,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 2081,
+      "article": 1360000,
+      "kind": "crossPart",
+      "part": 1,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 2126,
+      "article": 1390000,
+      "kind": "crossPart",
+      "part": 2,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 2126,
+      "article": 1390000,
+      "kind": "crossPart",
+      "part": 3,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 2147,
+      "article": 1410000,
+      "kind": "crossPart",
+      "part": 5,
       "point": "",
       "exists": true
     },
@@ -1789,6 +1917,30 @@
       "line": 2567,
       "article": 1640000,
       "kind": "point",
+      "part": 1,
+      "point": "5",
+      "exists": true
+    },
+    {
+      "line": 2705,
+      "article": 1700000,
+      "kind": "crossPart",
+      "part": 1,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 2705,
+      "article": 1700000,
+      "kind": "crossPoint",
+      "part": 1,
+      "point": "2",
+      "exists": true
+    },
+    {
+      "line": 2705,
+      "article": 1700000,
+      "kind": "crossPoint",
       "part": 1,
       "point": "5",
       "exists": true
@@ -1922,10 +2074,58 @@
       "exists": true
     },
     {
+      "line": 3916,
+      "article": 2290000,
+      "kind": "crossPart",
+      "part": 4,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 4102,
+      "article": 2390000,
+      "kind": "crossPart",
+      "part": 1,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 4102,
+      "article": 2390000,
+      "kind": "crossPoint",
+      "part": 1,
+      "point": "1",
+      "exists": true
+    },
+    {
+      "line": 4108,
+      "article": 2390000,
+      "kind": "crossPart",
+      "part": 1,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 4108,
+      "article": 2390000,
+      "kind": "crossPoint",
+      "part": 1,
+      "point": "1",
+      "exists": true
+    },
+    {
       "line": 4204,
       "article": 2460000,
       "kind": "part",
       "part": 3,
+      "point": "",
+      "exists": true
+    },
+    {
+      "line": 4210,
+      "article": 2460000,
+      "kind": "crossPart",
+      "part": 5,
       "point": "",
       "exists": true
     },
@@ -2021,6 +2221,46 @@
       "values": [
         14
       ]
+    },
+    {
+      "line": 1982,
+      "name": "paternitySuitByChild",
+      "words": [
+        "повноліття"
+      ],
+      "values": [
+        18
+      ]
+    },
+    {
+      "line": 2330,
+      "name": "childOwnSuitAge",
+      "words": [
+        "чотирнадцяти"
+      ],
+      "values": [
+        14
+      ]
+    },
+    {
+      "line": 2594,
+      "name": "parentalRightsSuitAge",
+      "words": [
+        "чотирнадцяти"
+      ],
+      "values": [
+        14
+      ]
+    },
+    {
+      "line": 4114,
+      "name": "adoptionSuitAge",
+      "words": [
+        "чотирнадцяти"
+      ],
+      "values": [
+        14
+      ]
     }
   ],
   "guards": [
@@ -2034,10 +2274,11 @@
       ]
     }
   ],
+  "blocks": [],
   "counts": {
     "reference": 102,
-    "selfReference": 35,
-    "pin": 7
+    "selfReference": 60,
+    "pin": 11
   },
   "tallies": {
     "byKind": {
@@ -2061,7 +2302,7 @@
         1
       ]
     ],
-    "selfChecked": 35,
+    "selfChecked": 60,
     "selfMissing": [],
     "duplicatePoints": []
   },

@@ -60,6 +60,7 @@ structure SelfRef where
   article : Nat
   part : Nat
   point : Bool
+  other : Bool
   found : Bool
 deriving Repr, DecidableEq
 

@@ -58,19 +58,23 @@ PINS = [
      ("72", "128", "129", "139"), (72, 128, 129, 139)),
     (371, "ownSuitAge", r"кожен учасник сімейних відносин який досяг (\S+) років має право на безпосереднє звернення до суду",
      ("чотирнадцяти",), (14,)),
+    (1982, "paternitySuitByChild", r"^3 позов про визнання батьківства може бути пред.?явлений .* а також самою дитиною яка досягла (повноліття)$", ("повноліття",), (18,)),
+    (2330, "childOwnSuitAge", r"^4 дитина має право звернутися за захистом своїх прав та інтересів безпосередньо до суду якщо вона досягла (\S+) років$", ("чотирнадцяти",), (14,)),
+    (2594, "parentalRightsSuitAge", r"а також сама дитина яка досягла (\S+) років", ("чотирнадцяти",), (14,)),
+    (4114, "adoptionSuitAge", r"а також усиновлена дитина яка досягла (\S+) років$", ("чотирнадцяти",), (14,)),
 ]
 # (name, wording on the softened line, the lines that must have it and no other)
 GUARDS = [
     ("setsLimitationPeriod", r"(?:застосовується|встановлюється) позовна давність [ву] ", [1214, 1997, 2117, 2129]),
 ]
 
-EXPECTED_COUNTS = {'reference': 102, 'selfReference': 35, 'pin': 7}
+EXPECTED_COUNTS = {'reference': 102, 'selfReference': 60, 'pin': 11}
 EXPECTED_TALLIES = {'byKind': {'article': 70, 'bareArticle': 21, 'other': 2, 'part': 9},
  'notInForce': [[2069, 1270000]],
  'anchorMissing': [],
  'anchorElsewhere': [],
  'partElsewhere': [[1835, 2, 1]],
- 'selfChecked': 35,
+ 'selfChecked': 60,
  'selfMissing': [],
  'duplicatePoints': []}
 
@@ -80,6 +84,12 @@ EXTRA_LEAN = [
     "    limitationExceptions.filter (fun a => !quarantineTerms.contains a) = [138] ∧",
     "      quarantineTerms.filter (fun a => !limitationExceptions.contains a) = [128] := by",
     "  decide",
+    "",
+    "/-- A child of 14 to 17 may go to court under articles 18 and 152 and is not yet «of full age»",
+    "as article 128 asks. Full age is put at 18 by the builder. -/",
+    "theorem ages_between (age : Nat) (h1 : 14 ≤ age) (h2 : age < 18) :",
+    "    childOwnSuitAge.all (· ≤ age) = true ∧ paternitySuitByChild.all (· ≤ age) = false := by",
+    "  simp [childOwnSuitAge, paternitySuitByChild]; omega",
     "",
 ]
 
@@ -165,7 +175,7 @@ def walk_references(lines: list[str], title_on_next_line: bool, body_notes: froz
                 "key": key, "code": code_of(key), "line": line_no, "headingOrdinal": seen[key],
                 "excluded": bool(STRUCK_TITLE_RE.search(title.lower())),
                 "numbered": False, "paragraphs": 0, "part": 0, "anchors": [],
-                "points": defaultdict(set), "pending": [],
+                "points": defaultdict(set), "pending": [], "list": set(),
             }
             headings.append(article)
             skip_title = title_on_next_line and not title
@@ -190,10 +200,13 @@ def walk_references(lines: list[str], title_on_next_line: bool, body_notes: froz
                     if not article["numbered"]:
                         article["part"] = article["paragraphs"]
                 label = POINT_LABEL_RE.match(text)
+                if label and label.group(1) == "1":
+                    article["list"] = set()
                 if label:
-                    if label.group(1) in article["points"][article["part"]]:
+                    if label.group(1) in article["list"]:
                         duplicates.append({"line": line_no, "article": article["code"], "part": article["part"], "point": label.group(1)})
                     article["points"][article["part"]].add(label.group(1))
+                    article["list"].add(label.group(1))
                 article["pending"].append((line_no, article["part"], lowered(INNER_RE.sub(r"\1", text))))
         for number in pending:
             if number in anchors:
@@ -214,12 +227,15 @@ def walk_references(lines: list[str], title_on_next_line: bool, body_notes: froz
     in_force = {h["key"] for h in headings if not h["excluded"]}
     known = {h["key"] for h in headings}
     references = [reference_of(link, anchors, known, in_force, struck_notes) for link in links]
+    by_key = {h["key"]: h for h in headings if not h["excluded"]}
     for h in headings:
-        if h["numbered"]:
-            for line_no, part, text in h["pending"]:
+        for line_no, part, text in h["pending"]:
+            if h["numbered"]:
                 self_refs.extend(self_references(h, line_no, part, text))
+            self_refs.extend(cross_references(h, line_no, text, by_key))
+    for h in headings:
         h["parts"] = sorted(k for k in h["points"] if k) if h["numbered"] else []
-        del h["anchors"], h["part"], h["points"], h["pending"]
+        del h["anchors"], h["part"], h["points"], h["pending"], h["list"]
     return {
         "headings": headings, "struckNotes": sorted(code_of(k) for k in struck_notes),
         "references": references, "selfReferences": self_refs, "duplicatePoints": duplicates,
@@ -247,6 +263,37 @@ def self_references(article: dict, line_no: int, part: int, text: str) -> list[d
         for piece in re.split(r", | і | та | або ", match.group(1).strip()):
             for label in resolve_labels(piece.strip(), labels):
                 found.append({"line": line_no, "article": article["code"], "kind": "point", "part": target or 0,
+                              "point": label, "exists": label in labels})
+    return found
+
+
+CROSS_PARTS_RE = re.compile(r"частин[а-яіїє]* ((?:" + ORD + r"(?:, | і | та | або | - )?)+) статті (\d+(?:-\d+)*) цього кодексу")
+CROSS_POINTS_RE = re.compile(r"пункт[а-яіїє]* ((?:\d+(?:-\d+)?(?:, | і | та | або | - )?)+) частини (" + ORD + r") статті (\d+(?:-\d+)*) цього кодексу")
+
+
+def cross_references(article: dict, line_no: int, text: str, by_key: dict) -> list[dict]:
+    """«частиною третьою статті 545 цього Кодексу», «пунктом 5 частини шостої статті 100 цього
+    Кодексу»: does the article named have that part, does the part have that point. Only for
+    an article in force that numbers its parts."""
+    found: list[dict] = []
+    for match in CROSS_PARTS_RE.finditer(text):
+        target = by_key.get(tuple(int(piece) for piece in match.group(2).split("-")))
+        if not target or not target["numbered"]:
+            continue
+        parts = {k for k in target["points"] if k} | {p for _, p, _ in target["pending"] if p}
+        for word in re.split(r", | і | та | або | - ", match.group(1).strip()):
+            number = ordinal_of(word)
+            found.append({"line": line_no, "article": article["code"], "kind": "crossPart", "part": number or 0,
+                          "point": "", "exists": bool(number) and number in parts})
+    for match in CROSS_POINTS_RE.finditer(text):
+        target = by_key.get(tuple(int(piece) for piece in match.group(3).split("-")))
+        if not target or not target["numbered"]:
+            continue
+        number = ordinal_of(match.group(2)) or 0
+        labels = target["points"].get(number, set())
+        for piece in re.split(r", | і | та | або ", match.group(1).strip()):
+            for label in resolve_labels(piece.strip(), labels):
+                found.append({"line": line_no, "article": article["code"], "kind": "crossPoint", "part": number,
                               "point": label, "exists": label in labels})
     return found
 
@@ -394,6 +441,20 @@ def check_guards(lines: list[str]) -> list[dict]:
     return found
 
 
+def check_blocks(lines: list[str]) -> list[dict]:
+    """The body lines between two lines of the text, notes and anchors aside, are exactly the pinned ones."""
+    found: list[dict] = []
+    for name, first, last, expected in globals().get("BLOCKS", []):
+        hits = [
+            n for n in range(first, last + 1)
+            if lines[n - 1].strip() and not lines[n - 1].lstrip().startswith(">") and not ANCHOR_RE.match(lines[n - 1])
+        ]
+        if hits != list(expected):
+            raise ParseError(f"block {name}: lines {hits}")
+        found.append({"name": name, "lines": hits})
+    return found
+
+
 def tallies(data: dict) -> dict:
     return reference_tallies(data["references"], data["selfReferences"], data["duplicatePoints"])
 
@@ -469,11 +530,12 @@ def emit_lean(data: dict) -> str:
         ],
         "]",
         "",
-        "/-- Every «частиною … цієї статті», «пунктом … частини … цієї статті» and «пунктом … цієї",
-        "частини» in an article that numbers its parts: does the part, or the point, exist. -/",
+        "/-- Every «частиною … цієї статті», «пунктом … частини … цієї статті», «пунктом … цієї",
+        "частини», and the same about another article («… статті N цього Кодексу», `other`), where",
+        "the article spoken of numbers its parts: does the part, or the point, exist. -/",
         "def selfReferences : List SelfRef := [",
         *[
-            f"  {{ line := {r['line']}, article := {r['article']}, part := {r['part']}, point := {lean_bool(r['kind'] == 'point')}, "
+            f"  {{ line := {r['line']}, article := {r['article']}, part := {r['part']}, point := {lean_bool(r['kind'] in ('point', 'crossPoint'))}, other := {lean_bool(r['kind'].startswith('cross'))}, "
             f"found := {lean_bool(r['exists'])} }},"
             for r in data["selfReferences"]
         ],
@@ -563,6 +625,7 @@ def build(corpus: Path, skeleton: Path) -> dict:
         "duplicatePoints": parsed["duplicatePoints"],
         "pins": number_pins(lines),
         "guards": check_guards(lines),
+        "blocks": check_blocks(lines),
     }
     data["counts"] = {
         "reference": len(data["references"]),

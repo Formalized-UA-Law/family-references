@@ -117,44 +117,70 @@ def references : List Ref := [
   { line := 4941, source := 0, kind := .bareArticle, named := 1390000, state := .inForce, anchorAt := 1390000, anchorBody := false, partNamed := 0, partAt := 0, counted := false },
 ]
 
-/-- Every «частиною … цієї статті», «пунктом … частини … цієї статті» and «пунктом … цієї
-частини» in an article that numbers its parts: does the part, or the point, exist. -/
+/-- Every «частиною … цієї статті», «пунктом … частини … цієї статті», «пунктом … цієї
+частини», and the same about another article («… статті N цього Кодексу», `other`), where
+the article spoken of numbers its parts: does the part, or the point, exist. -/
 def selfReferences : List SelfRef := [
-  { line := 452, article := 200000, part := 1, point := false, found := true },
-  { line := 725, article := 390000, part := 1, point := false, found := true },
-  { line := 725, article := 390000, part := 3, point := false, found := true },
-  { line := 737, article := 390000, part := 1, point := false, found := true },
-  { line := 737, article := 390000, part := 3, point := false, found := true },
-  { line := 785, article := 410000, part := 1, point := false, found := true },
-  { line := 785, article := 410000, part := 1, point := true, found := true },
-  { line := 785, article := 410000, part := 1, point := true, found := true },
-  { line := 785, article := 410000, part := 1, point := true, found := true },
-  { line := 830, article := 450000, part := 2, point := false, found := true },
-  { line := 830, article := 450000, part := 5, point := false, found := true },
-  { line := 1835, article := 1180000, part := 2, point := false, found := true },
-  { line := 2387, article := 1570000, part := 5, point := false, found := true },
-  { line := 2567, article := 1640000, part := 1, point := false, found := true },
-  { line := 2567, article := 1640000, part := 1, point := true, found := true },
-  { line := 2567, article := 1640000, part := 1, point := true, found := true },
-  { line := 2567, article := 1640000, part := 1, point := true, found := true },
-  { line := 2732, article := 1700000, part := 1, point := false, found := true },
-  { line := 2732, article := 1700000, part := 3, point := false, found := true },
-  { line := 2855, article := 1770000, part := 2, point := false, found := true },
-  { line := 2903, article := 1770000, part := 2, point := false, found := true },
-  { line := 2906, article := 1770000, part := 2, point := false, found := true },
-  { line := 2990, article := 1810000, part := 4, point := false, found := true },
-  { line := 3173, article := 1870000, part := 2, point := false, found := true },
-  { line := 3227, article := 1900000, part := 1, point := false, found := true },
-  { line := 3233, article := 1900000, part := 1, point := false, found := true },
-  { line := 3239, article := 1900000, part := 1, point := false, found := true },
-  { line := 3302, article := 1940000, part := 1, point := false, found := true },
-  { line := 3302, article := 1940000, part := 3, point := false, found := true },
-  { line := 3532, article := 2110000, part := 5, point := false, found := true },
-  { line := 3532, article := 2110000, part := 6, point := false, found := true },
-  { line := 3643, article := 2120000, part := 1, point := false, found := true },
-  { line := 3664, article := 2130000, part := 1, point := false, found := true },
-  { line := 4204, article := 2460000, part := 3, point := false, found := true },
-  { line := 4267, article := 2480000, part := 1, point := false, found := true },
+  { line := 179, article := 40000, part := 2, point := false, other := true, found := true },
+  { line := 419, article := 190000, part := 2, point := false, other := true, found := true },
+  { line := 449, article := 200000, part := 3, point := false, other := true, found := true },
+  { line := 452, article := 200000, part := 1, point := false, other := false, found := true },
+  { line := 701, article := 370000, part := 1, point := false, other := true, found := true },
+  { line := 701, article := 370000, part := 3, point := false, other := true, found := true },
+  { line := 725, article := 390000, part := 1, point := false, other := false, found := true },
+  { line := 725, article := 390000, part := 3, point := false, other := false, found := true },
+  { line := 737, article := 390000, part := 1, point := false, other := false, found := true },
+  { line := 737, article := 390000, part := 3, point := false, other := false, found := true },
+  { line := 767, article := 410000, part := 5, point := false, other := true, found := true },
+  { line := 785, article := 410000, part := 1, point := false, other := false, found := true },
+  { line := 785, article := 410000, part := 1, point := true, other := false, found := true },
+  { line := 785, article := 410000, part := 1, point := true, other := false, found := true },
+  { line := 785, article := 410000, part := 1, point := true, other := false, found := true },
+  { line := 830, article := 450000, part := 2, point := false, other := false, found := true },
+  { line := 830, article := 450000, part := 5, point := false, other := false, found := true },
+  { line := 1463, article := 880000, part := 1, point := false, other := true, found := true },
+  { line := 1835, article := 1180000, part := 2, point := false, other := false, found := true },
+  { line := 1988, article := 1280000, part := 1, point := false, other := true, found := true },
+  { line := 2006, article := 1300000, part := 1, point := false, other := true, found := true },
+  { line := 2009, article := 1300000, part := 3, point := false, other := true, found := true },
+  { line := 2015, article := 1310000, part := 2, point := false, other := true, found := true },
+  { line := 2024, article := 1320000, part := 2, point := false, other := true, found := true },
+  { line := 2081, article := 1360000, part := 1, point := false, other := true, found := true },
+  { line := 2126, article := 1390000, part := 2, point := false, other := true, found := true },
+  { line := 2126, article := 1390000, part := 3, point := false, other := true, found := true },
+  { line := 2147, article := 1410000, part := 5, point := false, other := true, found := true },
+  { line := 2387, article := 1570000, part := 5, point := false, other := false, found := true },
+  { line := 2567, article := 1640000, part := 1, point := false, other := false, found := true },
+  { line := 2567, article := 1640000, part := 1, point := true, other := false, found := true },
+  { line := 2567, article := 1640000, part := 1, point := true, other := false, found := true },
+  { line := 2567, article := 1640000, part := 1, point := true, other := false, found := true },
+  { line := 2705, article := 1700000, part := 1, point := false, other := true, found := true },
+  { line := 2705, article := 1700000, part := 1, point := true, other := true, found := true },
+  { line := 2705, article := 1700000, part := 1, point := true, other := true, found := true },
+  { line := 2732, article := 1700000, part := 1, point := false, other := false, found := true },
+  { line := 2732, article := 1700000, part := 3, point := false, other := false, found := true },
+  { line := 2855, article := 1770000, part := 2, point := false, other := false, found := true },
+  { line := 2903, article := 1770000, part := 2, point := false, other := false, found := true },
+  { line := 2906, article := 1770000, part := 2, point := false, other := false, found := true },
+  { line := 2990, article := 1810000, part := 4, point := false, other := false, found := true },
+  { line := 3173, article := 1870000, part := 2, point := false, other := false, found := true },
+  { line := 3227, article := 1900000, part := 1, point := false, other := false, found := true },
+  { line := 3233, article := 1900000, part := 1, point := false, other := false, found := true },
+  { line := 3239, article := 1900000, part := 1, point := false, other := false, found := true },
+  { line := 3302, article := 1940000, part := 1, point := false, other := false, found := true },
+  { line := 3302, article := 1940000, part := 3, point := false, other := false, found := true },
+  { line := 3532, article := 2110000, part := 5, point := false, other := false, found := true },
+  { line := 3532, article := 2110000, part := 6, point := false, other := false, found := true },
+  { line := 3643, article := 2120000, part := 1, point := false, other := false, found := true },
+  { line := 3664, article := 2130000, part := 1, point := false, other := false, found := true },
+  { line := 3916, article := 2290000, part := 4, point := false, other := true, found := true },
+  { line := 4102, article := 2390000, part := 1, point := false, other := true, found := true },
+  { line := 4102, article := 2390000, part := 1, point := true, other := true, found := true },
+  { line := 4108, article := 2390000, part := 1, point := false, other := true, found := true },
+  { line := 4108, article := 2390000, part := 1, point := true, other := true, found := true },
+  { line := 4204, article := 2460000, part := 3, point := false, other := false, found := true },
+  { line := 4210, article := 2460000, part := 5, point := false, other := true, found := true },
+  { line := 4267, article := 2480000, part := 1, point := false, other := false, found := true },
 ]
 
 /-- Lines where a part has a second point with a number it already has. -/
@@ -174,9 +200,17 @@ def maternityYears : List Nat := [1]
 def quarantineTerms : List Nat := [72, 128, 129, 139]
 /-- Line 371: чотирнадцяти. -/
 def ownSuitAge : List Nat := [14]
+/-- Line 1982: повноліття. -/
+def paternitySuitByChild : List Nat := [18]
+/-- Line 2330: чотирнадцяти. -/
+def childOwnSuitAge : List Nat := [14]
+/-- Line 2594: чотирнадцяти. -/
+def parentalRightsSuitAge : List Nat := [14]
+/-- Line 4114: чотирнадцяти. -/
+def adoptionSuitAge : List Nat := [14]
 
 theorem reference_count : references.length = 102 := rfl
-theorem self_reference_count : selfReferences.length = 35 := rfl
+theorem self_reference_count : selfReferences.length = 60 := rfl
 
 /-- Links whose words name an article that is not in force: the line and the article. -/
 theorem named_articles_not_in_force :
@@ -214,5 +248,11 @@ theorem the_two_lists_differ :
     limitationExceptions.filter (fun a => !quarantineTerms.contains a) = [138] ∧
       quarantineTerms.filter (fun a => !limitationExceptions.contains a) = [128] := by
   decide
+
+/-- A child of 14 to 17 may go to court under articles 18 and 152 and is not yet «of full age»
+as article 128 asks. Full age is put at 18 by the builder. -/
+theorem ages_between (age : Nat) (h1 : 14 ≤ age) (h2 : age < 18) :
+    childOwnSuitAge.all (· ≤ age) = true ∧ paternitySuitByChild.all (· ≤ age) = false := by
+  simp [childOwnSuitAge, paternitySuitByChild]; omega
 
 end FamilyReferences.Generated
